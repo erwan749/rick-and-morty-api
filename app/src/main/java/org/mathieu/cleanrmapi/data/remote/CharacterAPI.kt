@@ -41,4 +41,18 @@ internal class CharacterApi(private val client: HttpClient) {
         .accept(HttpStatusCode.OK)
         .body()
 
+    /**
+     * Fetches all the characters from a list of [ids]
+     *
+     * The list must contain 2 or more id to work
+     * @param ids is a list of unique identifiers of character
+     * @return a list of [CharacterResponse]
+     * @throws HttpException if the request fails or if the status code is not [HttpStatusCode.OK].
+     */
+
+    suspend fun getCharactersByIds(ids: List<Int>): List<CharacterResponse> = client
+        .get("character/${ids.joinToString(",")}")
+        .accept(HttpStatusCode.OK)
+        .body()
+
 }
