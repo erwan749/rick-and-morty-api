@@ -12,6 +12,8 @@ import org.mathieu.cleanrmapi.data.remote.LocationApi
 import org.mathieu.cleanrmapi.data.remote.createHttpClient
 import org.mathieu.cleanrmapi.data.repositories.CharacterRepositoryImpl
 import org.mathieu.cleanrmapi.domain.repositories.CharacterRepository
+import org.koin.android.ext.koin.androidContext
+import org.mathieu.cleanrmapi.ui.core.managers.VibrationManager
 
 //https://rickandmortyapi.com/documentation/#rest
 private const val RMAPI_URL = "https://rickandmortyapi.com/api/"
@@ -49,5 +51,6 @@ val dataModule = module {
     single { LocationApi(get()) }
 
     single<CharacterRepository> { CharacterRepositoryImpl(get(), get(), get(), get(), get()) }
+    single { VibrationManager(androidContext()) }
 
 }

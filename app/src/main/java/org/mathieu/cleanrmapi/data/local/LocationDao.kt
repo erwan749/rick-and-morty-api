@@ -8,11 +8,9 @@ import kotlinx.coroutines.flow.Flow
 import org.mathieu.cleanrmapi.data.local.objects.LocationEntity
 
 /**
- * Room access object exposing the queries the repository needs on the character table.
+ * Room access object exposing the queries the repository needs on the location table.
  *
- * This is the Room counterpart of the former Realm `LocationLocal`: the same four
- * operations (list as [Flow], get by id, single insert) with the same
- * presence semantics — [getLocation] returns `null` when the row is absent, and both
+ * presence semantics, [getLocation] returns `null` when the row is absent
  * inserts replace an existing row with the same primary key
  */
 

@@ -2,9 +2,11 @@ package org.mathieu.cleanrmapi.ui.screens.characterdetails
 
 import android.app.Application
 import org.koin.core.component.inject
+import org.mathieu.cleanrmapi.domain.models.location.LocationPreview
 import org.mathieu.cleanrmapi.domain.repositories.CharacterRepository
 import org.mathieu.cleanrmapi.presentation.navigation.CharacterDetailsNavigation
 import org.mathieu.cleanrmapi.ui.core.ViewModel
+import org.mathieu.cleanrmapi.ui.core.managers.VibrationManager
 
 
 /**
@@ -19,6 +21,8 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
 
     private val characterRepository: CharacterRepository by inject()
 
+    private val vibrationManager: VibrationManager by inject()
+
     private val characterDetailsNavigation: CharacterDetailsNavigation by inject()
 
     fun init(characterId: Int) {
@@ -28,7 +32,7 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
         ) {
 
             onSuccess {
-                updateState { copy(avatarUrl = it.avatarUrl, name = it.name, error = null) }
+                updateState { copy(avatarUrl = it.avatarUrl, name = it.name, error = null, location = it.location) }
             }
 
             onFailure {
@@ -38,6 +42,16 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
 
             updateState { copy(isLoading = false) }
         }
+    }
+
+    /**
+     * When clicked:
+     * Make the phone vibrate using [VibrationManager]
+     * Navigate to the LocationDetails screen
+     */
+
+    fun onLocationClicked() {
+        vibrationManager.vibrate()
     }
 
     /** Back button pressed: closes this screen through the navigation intention. */
@@ -53,5 +67,6 @@ data class CharacterDetailsState(
     val isLoading: Boolean = true,
     val avatarUrl: String = "",
     val name: String = "",
-    val error: String? = null
+    val error: String? = null,
+    val location: LocationPreview? = null
 )

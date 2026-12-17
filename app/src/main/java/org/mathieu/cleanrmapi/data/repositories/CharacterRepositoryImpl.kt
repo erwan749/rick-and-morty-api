@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.mathieu.cleanrmapi.data.local.CharacterDao
 import org.mathieu.cleanrmapi.data.local.LocationDao
-import org.mathieu.cleanrmapi.data.local.objects.CharacterEntity
 import org.mathieu.cleanrmapi.data.local.objects.LocationEntity
 import org.mathieu.cleanrmapi.data.local.objects.toEntity
 import org.mathieu.cleanrmapi.data.local.objects.toModel
@@ -33,6 +32,10 @@ internal class CharacterRepositoryImpl(
     private val locationDao: LocationDao,
     private val locationApi: LocationApi
 ) : CharacterRepository {
+
+    /**
+     * We pass a null value to toModel to avoid sending too many requests for an element that isn't displayed
+     */
 
     override suspend fun getCharacters(): Flow<List<Character>> =
         characterDao
