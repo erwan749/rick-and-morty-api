@@ -52,6 +52,7 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
 
     fun onLocationClicked() {
         vibrationManager.vibrate()
+        state.value.location?.let { characterDetailsNavigation.showLocationDetails(it.id) }
     }
 
     /** Back button pressed: closes this screen through the navigation intention. */

@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Clean RmApi + MVI</string>
+    <string name="location_details_residents">Residents</string>
+    <string name="location_details_no_resident">Nobody lives here.</string>
 </resources>

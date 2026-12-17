@@ -11,4 +11,6 @@ interface CharacterDetailsNavigation {
 
     /** Closes the details screen; a no-op while only the root screen is on the stack. */
     fun goBack()
+    /** Open the location details of the character  */
+    fun showLocationDetails(locationId: Int)
 }
