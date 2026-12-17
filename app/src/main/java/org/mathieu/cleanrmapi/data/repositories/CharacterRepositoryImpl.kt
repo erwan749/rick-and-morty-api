@@ -8,10 +8,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.mathieu.cleanrmapi.data.local.CharacterDao
-import org.mathieu.cleanrmapi.data.local.objects.CharacterEntity
+import org.mathieu.cleanrmapi.data.local.LocationDao
+import org.mathieu.cleanrmapi.data.local.objects.LocationEntity
 import org.mathieu.cleanrmapi.data.local.objects.toEntity
 import org.mathieu.cleanrmapi.data.local.objects.toModel
 import org.mathieu.cleanrmapi.data.remote.CharacterApi
+import org.mathieu.cleanrmapi.data.remote.LocationApi
 import org.mathieu.cleanrmapi.data.remote.responses.CharacterResponse
 import org.mathieu.cleanrmapi.domain.models.character.Character
 import org.mathieu.cleanrmapi.domain.repositories.CharacterRepository
@@ -26,13 +28,19 @@ private val Context.dataStore by preferencesDataStore(
 internal class CharacterRepositoryImpl(
     private val context: Context,
     private val characterApi: CharacterApi,
-    private val characterDao: CharacterDao
+    private val characterDao: CharacterDao,
+    private val locationDao: LocationDao,
+    private val locationApi: LocationApi
 ) : CharacterRepository {
+
+    /**
+     * We pass a null value to toModel to avoid sending too many requests for an element that isn't displayed
+     */
 
     override suspend fun getCharacters(): Flow<List<Character>> =
         characterDao
             .getCharacters()
-            .mapElement(transform = CharacterEntity::toModel)
+            .mapElement(transform = { entity -> entity.toModel(null) } )
             .also { if (it.first().isEmpty()) fetchNext() }
 
 
@@ -67,6 +75,29 @@ internal class CharacterRepositoryImpl(
 
     }
 
+    /**
+     * Retrieves the location with the specified ID.
+     *
+     * The function follows these steps:
+     * 1. It checks whether [id] equals -1 and returns null
+     * 2. It checks whether location exists locally
+     * 3. If it does not find it locally, it retrieves it via the API.
+     * 4. Once location has been retrieved via the API, it saves it to local storage.
+     *
+     * @param id The unique identifier of the location to retrieve.
+     * @return The [LocationEntity] object representing the location details.
+     */
+
+    private suspend fun getOrFetchLocationEntity(id: Int): LocationEntity?{
+        if(id == -1) return null
+        return locationDao.getLocation(id)?:
+            locationApi.getLocation(id = id)?.let { response ->
+                val obj = response.toEntity()
+                locationDao.insert(obj)
+                obj
+            }
+    }
+
 
     override suspend fun loadMore() = fetchNext()
 
@@ -85,11 +116,11 @@ internal class CharacterRepositoryImpl(
      * @throws Exception If the character cannot be found both locally and via the API.
      */
     override suspend fun getCharacter(id: Int): Character =
-        characterDao.getCharacter(id)?.toModel()
+        characterDao.getCharacter(id)?.let { entity -> entity.toModel(getOrFetchLocationEntity(entity.locationId))}
             ?: characterApi.getCharacter(id = id)?.let { response ->
                 val obj = response.toEntity()
                 characterDao.insert(obj)
-                obj.toModel()
+                obj.toModel(getOrFetchLocationEntity(obj.locationId))
             }
             ?: throw Exception("Character not found.")
 

@@ -1,6 +1,8 @@
 package org.mathieu.cleanrmapi.data.remote.responses
 
 import kotlinx.serialization.Serializable
+import org.mathieu.cleanrmapi.data.local.objects.LocationEntity
+import org.mathieu.cleanrmapi.domain.models.location.LocationPreview
 
 /**
  * Represents detailed information about a location, typically received from an API response.
@@ -22,4 +24,5 @@ internal data class LocationResponse(
     val residents: List<String>,
     val url: String,
     val created: String,
-)
+){
+}

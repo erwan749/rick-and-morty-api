@@ -73,9 +73,10 @@ internal fun CharacterResponse.toEntity() = CharacterEntity(
  *
  * Same deterministic conversion as the former `CharacterObject.toModel()`: unknown
  * enum literals fall back to [CharacterStatus.Unknown] / [CharacterGender.Unknown],
- * origin and location stay a name-to-id `Pair`, and the avatar URL is the `image` field.
+ * origin stay a name-to-id `Pair`, and the avatar URL is the `image` field.
+ * [location] may be null when the character is in an unknown location
  */
-internal fun CharacterEntity.toModel() = Character(
+internal fun CharacterEntity.toModel(location: LocationEntity?) = Character(
     id = id,
     name = name,
     status = tryOrNull { CharacterStatus.valueOf(status) } ?: CharacterStatus.Unknown,
@@ -83,6 +84,6 @@ internal fun CharacterEntity.toModel() = Character(
     type = type,
     gender = tryOrNull { CharacterGender.valueOf(gender) } ?: CharacterGender.Unknown,
     origin = originName to originId,
-    location = locationName to locationId,
+    location = location?.toPreview(),
     avatarUrl = image
 )
