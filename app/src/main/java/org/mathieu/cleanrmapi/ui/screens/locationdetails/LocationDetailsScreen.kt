@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,6 +49,16 @@ import org.mathieu.projet2.R
 
 private typealias UIState = LocationDetailsState
 
+
+/**
+ * Location details as a navigation key: the location id travels in the constructor, and the
+ * screen renders itself through [MainComponent].
+ *
+ * Pushed on the back stack when the user taps the location card of a character; shows the
+ * same card as the previous screen, followed by the list of the location's residents.
+ *
+ * @property locationId Identifier of the location to display.
+ */
 data class LocationDetailsScreen(val locationId: Int) : NavScreen {
 
     @Composable
@@ -82,7 +93,7 @@ private fun LocationDetailsContent(
             modifier = Modifier
                 .padding(16.dp)
                 .clickable(onClick = onClickBack),
-            imageVector = Icons.Default.ArrowBack,
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = "",
             colorFilter = ColorFilter.tint(Color.White)
         )

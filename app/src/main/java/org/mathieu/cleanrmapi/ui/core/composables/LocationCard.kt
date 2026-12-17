@@ -19,8 +19,8 @@ import org.mathieu.cleanrmapi.domain.models.location.LocationPreview
 @Composable
 fun LocationCard(
     location: LocationPreview,
-    onClick: () -> Unit = { },
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = { }
 ){
     Card(onClick = onClick, modifier = modifier){
         Column(Modifier.padding(16.dp)) {

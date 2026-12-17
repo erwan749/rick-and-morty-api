@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Vibrator
 
 /**
- * Take the phone's vibration function
+ * Get the vibration service from this [Context]
  */
 fun Context.getVibrator() : Vibrator =
     getSystemService(Vibrator::class.java)

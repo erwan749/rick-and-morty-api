@@ -34,12 +34,12 @@ internal class LocationRepositoryImpl(
 
 
     /**
-     * Get a [Location] and a list of [Character] living here
+     * Get a [Location] and a list of [CharacterPreview] living here
      *
-     * Prevent the error from the list of residents to be null
-     * One [id] make only a simple api call, if he pass throw getCharactersByIds the api will return only one item and not a list
+     * One [id] make only a simple api call, getCharactersByIds with one id the api will return only one item and not a list
      * @param id of the location
-     * @return [Location]
+     * @return [Location] whit a list of residents
+     * @throws Exception if the location cannot be found.
      */
     override suspend fun getLocation(id: Int): Location {
         val response = locationApi.getLocation(id) ?: throw Exception("Location not found.")

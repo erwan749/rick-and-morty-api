@@ -25,7 +25,7 @@ abstract class CharacterDatabase : RoomDatabase() {
     companion object {
         /** Persisted table name (carried over verbatim from the proven Room wiring). */
         const val CHARACTER_TABLE = "character_table"
-        /** Persisted table name (carried over verbatim from the proven Room wiring). */
+        /** Persisted table name. */
         const val LOCATION_TABLE = "location_table"
     }
 
